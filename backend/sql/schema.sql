@@ -1,0 +1,87 @@
+
+CREATE TABLE IF NOT EXISTS species (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  scientific_name VARCHAR(255) NOT NULL,
+  common_name VARCHAR(255),
+  description TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS questions (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  code VARCHAR(50) UNIQUE NOT NULL,
+  title VARCHAR(255),
+  prompt TEXT NOT NULL,
+  where_to_look TEXT,
+  what_to_look_for TEXT,
+  is_root TINYINT(1) DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS question_images (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  question_id INT NOT NULL,
+  image_url VARCHAR(500) NOT NULL,
+  caption VARCHAR(255),
+  FOREIGN KEY (question_id) REFERENCES questions(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS choices (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  question_id INT NOT NULL,
+  label VARCHAR(20) NOT NULL,
+  choice_text VARCHAR(255) NOT NULL,
+  help_text TEXT,
+  sort_order INT DEFAULT 0,
+  FOREIGN KEY (question_id) REFERENCES questions(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS choice_images (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  choice_id INT NOT NULL,
+  image_url VARCHAR(500) NOT NULL,
+  caption VARCHAR(255),
+  FOREIGN KEY (choice_id) REFERENCES choices(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS routes (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  choice_id INT NOT NULL,
+  next_question_id INT NULL,
+  result_species_id INT NULL,
+  confidence_delta DECIMAL(4,2) DEFAULT 0.0,
+  CHECK (
+    (next_question_id IS NOT NULL AND result_species_id IS NULL) OR
+    (next_question_id IS NULL AND result_species_id IS NOT NULL)
+  ),
+  FOREIGN KEY (choice_id) REFERENCES choices(id) ON DELETE CASCADE,
+  FOREIGN KEY (next_question_id) REFERENCES questions(id) ON DELETE SET NULL,
+  FOREIGN KEY (result_species_id) REFERENCES species(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS species_images (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  species_id INT NOT NULL,
+  image_url VARCHAR(500) NOT NULL,
+  caption VARCHAR(255),
+  FOREIGN KEY (species_id) REFERENCES species(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS user_submissions (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  species_id INT NOT NULL,
+  user_name VARCHAR(255),
+  user_email VARCHAR(255),
+  notes TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (species_id) REFERENCES species(id) ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS submission_images (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  submission_id INT NOT NULL,
+  image_url VARCHAR(500) NOT NULL,
+  caption VARCHAR(255),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (submission_id) REFERENCES user_submissions(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

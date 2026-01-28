@@ -1,0 +1,24 @@
+# Node
+backend/node_modules/
+npm-debug.log*
+yarn.lock
+pnpm-lock.yaml
+
+# Env files (do not commit secrets)
+backend/.env
+
+# Uploads (optional: don't commit user uploaded images)
+backend/uploads/submissions/
+
+# If you want to keep example folders but not files:
+backend/uploads/**/*
+!backend/uploads/
+!backend/uploads/questions/
+!backend/uploads/choices/
+!backend/uploads/species/
+!backend/uploads/submissions/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/

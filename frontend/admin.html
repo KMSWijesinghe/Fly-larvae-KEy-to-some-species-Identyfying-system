@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fly Key Admin</title>
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+</head>
+
+<body>
+  <header>
+    <div class="toolbar">
+      <h1>Admin — Manage Questions / Species / Routes</h1>
+      <a class="btn" href="./index.html">Wizard</a>
+    </div>
+    <div class="muted">(no login)</div>
+  </header>
+
+  <main>
+    <div class="row">
+      <div class="col">
+        <div class="card">
+          <h2 style="margin:0 0 10px;">1) Create Species</h2>
+          <label>Scientific name *</label>
+          <input class="input" id="spSci" placeholder="e.g., Musca domestica" />
+          <label>Common name</label>
+          <input class="input" id="spCommon" placeholder="e.g., House fly" />
+          <label>Description</label>
+          <textarea class="input" id="spDesc" rows="3"></textarea>
+          <div class="toolbar" style="margin-top:10px;">
+            <button class="btn primary" id="createSpeciesBtn" type="button">Create Species</button>
+            <div class="muted" id="spMsg"></div>
+          </div>
+
+          <hr />
+          <h3 style="margin:0 0 10px;">Upload Species Image</h3>
+          <label>Select species</label>
+          <select class="input" id="speciesSelect"></select>
+          <label>Image</label>
+          <input type="file" id="spImageFile" accept="image/*" />
+          <label>Caption</label>
+          <input class="input" id="spImageCap" placeholder="caption" />
+          <div class="toolbar" style="margin-top:10px;">
+            <button class="btn" id="uploadSpeciesImgBtn" type="button">Upload</button>
+            <div class="muted" id="spImgMsg"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card">
+          <h2 style="margin:0 0 10px;">2) Create Question</h2>
+          <label>Code *</label>
+          <input class="input" id="qCode" placeholder="e.g., Q31" />
+          <label>Title</label>
+          <input class="input" id="qTitle" placeholder="Short title" />
+          <label>Prompt *</label>
+          <textarea class="input" id="qPrompt" rows="3"></textarea>
+          <label>Where to look</label>
+          <textarea class="input" id="qWhere" rows="2"></textarea>
+          <label>What to look for</label>
+          <textarea class="input" id="qWhat" rows="2"></textarea>
+          <label><input type="checkbox" id="qRoot" /> Set as root question</label>
+          <div class="toolbar" style="margin-top:10px;">
+            <button class="btn primary" id="createQuestionBtn" type="button">Create Question</button>
+            <div class="muted" id="qMsg"></div>
+          </div>
+
+          <hr />
+          <h3 style="margin:0 0 10px;">Upload Question Image</h3>
+          <label>Select question</label>
+          <select class="input" id="questionSelect"></select>
+          <label>Image</label>
+          <input type="file" id="qImageFile" accept="image/*" />
+          <label>Caption</label>
+          <input class="input" id="qImageCap" placeholder="caption" />
+          <div class="toolbar" style="margin-top:10px;">
+            <button class="btn" id="uploadQuestionImgBtn" type="button">Upload</button>
+            <div class="muted" id="qImgMsg"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="height:14px;"></div>
+
+    <div class="row">
+      <div class="col">
+        <div class="card">
+          <h2 style="margin:0 0 10px;">3) Create Choices (for a Question)</h2>
+          <label>Select question</label>
+          <select class="input" id="choiceQuestionSelect"></select>
+
+          <label>Label *</label>
+          <input class="input" id="choiceLabel" placeholder="A / B / NotSure" />
+          <label>Choice text *</label>
+          <input class="input" id="choiceText" placeholder="Text shown to the user" />
+          <label>Help text</label>
+          <textarea class="input" id="choiceHelp" rows="2"></textarea>
+          <label>Sort order</label>
+          <input class="input" id="choiceSort" type="number" value="0" />
+
+          <div class="toolbar" style="margin-top:10px;">
+            <button class="btn primary" id="createChoiceBtn" type="button">Create Choice</button>
+            <div class="muted" id="choiceMsg"></div>
+          </div>
+
+          <hr />
+          <h3 style="margin:0 0 10px;">Upload Choice Image</h3>
+          <label>Select question (to load choices)</label>
+          <select class="input" id="choiceImgQuestionSelect"></select>
+          <label>Select choice</label>
+          <select class="input" id="choiceSelect"></select>
+          <label>Image</label>
+          <input type="file" id="choiceImageFile" accept="image/*" />
+          <label>Caption</label>
+          <input class="input" id="choiceImageCap" placeholder="caption" />
+          <div class="toolbar" style="margin-top:10px;">
+            <button class="btn" id="uploadChoiceImgBtn" type="button">Upload</button>
+            <div class="muted" id="choiceImgMsg"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card">
+          <h2 style="margin:0 0 10px;">4) Create Route (Choice → Next)</h2>
+          <div class="muted">Pick a choice, then route it to either a next question OR a species result.</div>
+
+          <label>Select question (to load its choices)</label>
+          <select class="input" id="routeQuestionSelect"></select>
+
+          <label>Select choice *</label>
+          <select class="input" id="routeChoiceSelect"></select>
+
+          <label>Route to next question (leave blank if routing to species)</label>
+          <select class="input" id="routeNextQuestionSelect">
+            <option value="">(none)</option>
+          </select>
+
+          <label>OR Route to species (leave blank if routing to question)</label>
+          <select class="input" id="routeSpeciesSelect">
+            <option value="">(none)</option>
+          </select>
+
+          <div class="toolbar" style="margin-top:10px;">
+            <button class="btn primary" id="createRouteBtn" type="button">Save Route</button>
+            <div class="muted" id="routeMsg"></div>
+          </div>
+
+          <hr />
+          <div class="muted">
+            Tip: For "Not sure" choices, route back to the same question (self-loop) so users can re-check photos.
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="./assets/js/admin.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fly Larvae Key Wizard</title>
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+</head>
+<body>
+  <header>
+    <div class="toolbar">
+      <h1>Fly Larvae Identification Wizard</h1>
+      <span class="badge" id="statusBadge">Disconnected</span>
+      <button class="btn" id="restartBtn" type="button">Restart</button>
+      <a class="btn" href="./admin.html">Admin</a>
+    </div>
+    <div class="muted">Answer one question at a time. Images shown are the ones you upload for each question/choice/species.</div>
+  </header>
+
+  <main>
+    <div class="card" id="mainCard">
+      <div id="loading" class="muted">Loading...</div>
+      <div id="content" style="display:none;">
+        <div class="row">
+          <div class="col">
+            <div class="badge" id="qCode">Q</div>
+            <h2 id="qTitle" style="margin:8px 0 6px; font-size:20px;"></h2>
+            <div id="qPrompt" style="font-size:16px; margin:6px 0;"></div>
+            <div class="muted" id="whereToLook"></div>
+            <div class="muted" id="whatToLookFor" style="margin-top:6px;"></div>
+          </div>
+          <div class="col">
+            <div id="qImagesWrap">
+              <div class="muted">Question images</div>
+              <div class="images" id="qImages"></div>
+            </div>
+          </div>
+        </div>
+
+        <hr/>
+
+        <div class="muted">Choose one:</div>
+        <div class="choices" id="choices"></div>
+
+        <div id="result" style="display:none; margin-top:16px;">
+          <hr/>
+          <div class="badge" id="spCommon"></div>
+          <h2 id="spSci" style="margin:8px 0 6px; font-size:20px;"></h2>
+          <div class="muted" id="spDesc"></div>
+
+          <div style="margin-top:10px;">
+            <div class="muted">Reference images</div>
+            <div class="images" id="spImages"></div>
+          </div>
+
+          <hr/>
+
+          <h3 style="margin:0 0 10px;">Upload your specimen images (optional)</h3>
+          <div class="row">
+            <div class="col">
+              <label>Your name (optional)</label>
+              <input class="input" id="userName" placeholder="Name" />
+              <label>Email (optional)</label>
+              <input class="input" id="userEmail" placeholder="Email" />
+            </div>
+            <div class="col">
+              <label>Notes (optional)</label>
+              <textarea class="input" id="userNotes" rows="4" placeholder="Where collected, date, etc."></textarea>
+            </div>
+          </div>
+
+          <label style="margin-top:10px;">Upload image</label>
+          <input type="file" id="uploadFile" accept="image/*" />
+          <label>Caption (optional)</label>
+          <input class="input" id="uploadCaption" placeholder="e.g., posterior spiracles close-up" />
+
+          <div class="toolbar" style="margin-top:10px;">
+            <button class="btn primary" id="submitUploadBtn" type="button">Create Submission + Upload</button>
+            <div class="muted" id="uploadMsg"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>
